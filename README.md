@@ -100,6 +100,7 @@ All period ratios use summed numerators and denominators. Zero denominators are 
 
 ## Business analysis
 
+- [Visual index and project covers](docs/visual/README.md)
 - [Business requirements and stakeholder matrix](docs/brd.md)
 - [Functional requirements and data contracts](docs/frd.md)
 - [AS-IS and TO-BE processes](docs/processes.md)
