@@ -1,6 +1,18 @@
 # Hotel Revenue & Operations Analytics
 
-An end-to-end portfolio project for a fictional 120-room hotel. Use the Streamlit dashboard to investigate room yield, operating profit, booking channels, cancellations, housekeeping, and the next 7–28 days of expected demand. All records and reported figures are synthetic.
+## Executive brief
+
+**Decision.** Where should the general manager of a fictional 120-room hotel focus the next operating review: distribution costs, room readiness, or forecast-driven planning?
+
+**Recommendation.** Start by testing the economics of a targeted direct-booking offer. Use checkout mix to estimate housekeeping workload, and compare demand forecasts with forward bookings before using them to set staffing levels.
+
+| Decision area | Evidence from the 2025 simulation | Management implication |
+|---|---|---|
+| Distribution | OTA bookings cancelled at 30.45%, compared with 11.99% for direct bookings. OTA room revenue was $1.47M after commissions, compared with $1.92M for direct. | Compare incremental profit after discounts and acquisition costs before shifting channel spend. |
+| Housekeeping | A checkout averaged 38.46 productive minutes, compared with 22.63 for a stayover. | Estimate labor from the mix of checkout and stayover tasks. Monitor room readiness and quality alongside speed. |
+| Forecasting | In a 28-day holdout, room revenue MAE was $682 versus $1,138 for the weekly baseline. Occupancy MAE was 3.71 versus 5.83 percentage points. | Use the model for short-term planning while gathering evidence across additional forecast periods. |
+
+The analysis uses one year of synthetic bookings, room-nights, inventory, and housekeeping tasks. Channel cancellation and commission assumptions are inputs to the simulation. The comparison demonstrates how to evaluate those differences. [Read the executive decision memo](docs/recommendations.md).
 
 ![Streamlit overview with annual KPIs, occupancy and rate charts, and monthly profit](docs/screenshots/overview.png)
 
@@ -53,7 +65,7 @@ flowchart LR
 | `.github/workflows/ci.yml` | Automated tests and export |
 | `docs/` | Requirements, UAT, Power BI, interview prep, and screenshots |
 
-## Seed 42 results
+## Property performance and forecast validation
 
 | Metric | Synthetic 2025 result |
 |---|---:|
@@ -67,7 +79,7 @@ flowchart LR
 | Forecast room revenue MAE | $682.44 vs. $1,138.19 weekly baseline |
 | Forecast occupancy MAE | 3.71 vs. 5.83 percentage points weekly baseline |
 
-The forecast uses a fixed-origin December 4–31 holdout. The January forecast is refitted with all 365 days. [Forecast screenshot](docs/screenshots/forecast.png)
+The model was trained on January 1–December 3 and evaluated on December 4–31, 2025. The benchmark repeats the final seven training days. Both methods were scored on the same 28 dates, then the model was refitted on all 365 days for January 2026. One synthetic holdout cannot establish performance across seasons. [Forecast screenshot](docs/screenshots/forecast.png)
 
 ## Metric definitions
 
