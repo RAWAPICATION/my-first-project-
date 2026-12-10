@@ -112,3 +112,12 @@ All period ratios use summed numerators and denominators. Zero denominators are 
 ## Limitations
 
 The simulation covers one property and one calendar year. Stays are capped at the reporting boundary, and the cleaning work arising on January 1, 2026 is outside the dataset. Demand is occupancy-driven and includes cancellations but does not represent denied demand, no-shows, overbooking, group blocks, or rebooking behavior. Cleaning delays are simulated flags and productive minutes omit non-cleaning paid time. Costs are illustrative and exclude taxes, financing, depreciation, and unmodeled departments. Values are rounded at transaction level and aggregated as floats. The forecast uses a single synthetic annual cycle and no events, pace, budget, or inventory covariates. It supplies point estimates with one temporal holdout. The Power BI guide includes a portable CSV and DAX implementation for Power BI Desktop.
+
+
+## Project governance and documentation
+
+- [Business and functional requirements, technical design, SOP and UAT](docs/portfolio-standard.md)
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Change history](CHANGELOG.md)
+
+Documentation is maintained alongside the implementation. Unverified execution and acceptance checks are explicitly marked in the project documentation.
